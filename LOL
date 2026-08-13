@@ -1,0 +1,38 @@
+local config = {
+    enabled = false, -- Enable/Disable triggerbot
+
+    toggle_key = false, -- Toggle to use
+    held_click = true, -- Hold right click to trigger
+
+    team_check = false, -- Uses roblox's default team system
+    dead_check = true, -- Stop triggering if they are dead
+
+    bind = "[F]", -- toggle_key Bind [BIND LIST: https://docs.cultofintellect.com/DX9WARE/Lua/GetFunctions#getkey]
+
+    delay = 0, -- Delay before triggering after hovering a player
+    interval = 0, -- Intervals between triggers
+
+    get_player_type = 2, -- "Debug", "Player", "Folder" [DEBUG IS FOR MYSELF, DO NOT USE]
+    hitbox = 2, -- "Simple", "Precise" [PRECISE ONLY WORK WITH R6, I'M TOO LAZY TO DO PRECISE R15]
+
+    custom_folder = nil, -- If you want to use a custom folder, do as such through dx9.FindFirstChild, using "nil" automatically gets workspace
+
+    limbs = { -- In case your game uses custom limb names. This is rarely the case
+        root = "HumanoidRootPart",
+        head = "Head",
+        torso = "Torso",
+        left_arm = "Left Arm",
+        right_arm = "Right Arm",
+        left_leg = "Left Leg",
+        right_leg = "Right Leg",
+    },
+
+    debug = false, -- Debug visualisations
+    box = false, -- Rotating box, completely useless it's just cool 🤖
+}
+
+if not _G.triggerbot_config then
+  _G.triggerbot_config = config
+end
+
+loadstring(dx9.Get("https://pastebin.com/raw/5Ki904FF"))()
